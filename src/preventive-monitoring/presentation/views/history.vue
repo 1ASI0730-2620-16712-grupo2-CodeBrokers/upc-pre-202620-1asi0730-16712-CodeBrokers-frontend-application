@@ -100,6 +100,19 @@ watch(
       :disabled="store.loading"
     />
   </div>
+  <p class="form-links">
+    <RouterLink
+      :to="'/professional/patients/' + route.params.id + '/measurements/new'"
+      class="text-link"
+      >{{ t("mRegisterBtn") }}</RouterLink
+    >
+    ·
+    <RouterLink
+      :to="'/professional/patients/' + route.params.id + '/rules'"
+      class="text-link"
+      >{{ t("rRulesBtn") }}</RouterLink
+    >
+  </p>
   <form class="panel filters" @submit.prevent="apply">
     <label
       >{{ t("fromDate")

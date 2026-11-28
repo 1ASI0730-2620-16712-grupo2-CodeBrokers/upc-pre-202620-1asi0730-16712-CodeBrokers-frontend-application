@@ -1,6 +1,10 @@
 import { createRouter, createWebHashHistory } from "vue-router";
 import Shell from "./shared/presentation/components/shell.vue";
 import { routes as careRoutes } from "./elder-care/presentation/routes.js";
+import {
+    registrationRoute,
+    monitoringFormRoutes,
+} from "./elder-care/presentation/registration-routes.js";
 import { routes as iamRoutes } from "./iam/presentation/routes.js";
 import { statusRoutes } from "./elder-care/presentation/status-routes.js";
 import { notificationRoutes } from "./notification/presentation/routes.js";
@@ -23,6 +27,7 @@ export const router = createRouter({
             meta: { title: "terms" },
         },
         ...iamRoutes,
+        registrationRoute,
         {
             path: "/",
             component: Shell,
@@ -30,6 +35,7 @@ export const router = createRouter({
                 ...careRoutes,
                 ...statusRoutes,
                 ...notificationRoutes,
+                ...monitoringFormRoutes,
                 ...["professional", "family", "older-adult"].map((role) => ({
                     path: "/" + role + "/preferences",
                     component: () =>
