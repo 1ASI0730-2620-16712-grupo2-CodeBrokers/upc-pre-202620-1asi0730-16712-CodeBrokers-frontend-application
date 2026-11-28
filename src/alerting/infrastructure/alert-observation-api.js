@@ -1,7 +1,5 @@
 import { http as api } from "../../shared/infrastructure/http-client.js";
-import { DEMO_PROFESSIONAL_ID } from "./demo-actors.js";
-
-
+import { readStoredSession } from "../../shared/infrastructure/session-storage.js";
 
 /** Maximum length of an observation, as validated by the backend. */
 export const OBSERVATION_MAX_LENGTH = 1000;
@@ -45,8 +43,7 @@ export async function createObservation(alertId, text) {
     try {
         const response = await api.post(`/alerts/${alertId}/observation`, {
             text,
-            // TODO: replace with the signed-in user once authentication is available (VTL-79).
-            createdBy: DEMO_PROFESSIONAL_ID,
+            createdBy: readStoredSession()?.user?.id,
         });
         return response.data;
     } catch (error) {

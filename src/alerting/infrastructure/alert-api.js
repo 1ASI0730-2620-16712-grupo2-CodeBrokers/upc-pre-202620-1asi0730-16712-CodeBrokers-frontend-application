@@ -1,6 +1,6 @@
 import { http as api } from "../../shared/infrastructure/http-client.js";
 import { assembleApiAlerts, assembleStatusHistory } from "./alert.assembler.js";
-import { DEMO_PROFESSIONAL_ID } from "./demo-actors.js";
+import { readStoredSession } from "../../shared/infrastructure/session-storage.js";
 
 /**
  * Error raised when an alert status change cannot be completed.
@@ -50,7 +50,7 @@ export async function changeAlertStatus(alert, status) {
     try {
         await api.patch(`/alerts/${alert.id}/status`, {
             status,
-            changedBy: DEMO_PROFESSIONAL_ID,
+            changedBy: readStoredSession()?.user?.id,
             version: alert.version,
         });
     } catch (error) {
