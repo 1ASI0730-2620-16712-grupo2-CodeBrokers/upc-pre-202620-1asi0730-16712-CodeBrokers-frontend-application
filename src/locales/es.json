@@ -337,5 +337,18 @@
   "gAlertsCreated": "Se generaron {n} alerta(s) a partir de las primeras mediciones.",
   "gGoFamily": "Ir al espacio familiar",
   "gGoSignIn": "Ir a iniciar sesión",
-  "gHaveAccount": "¿Ya tienes cuenta? Inicia sesión"
+  "gHaveAccount": "¿Ya tienes cuenta? Inicia sesión",
+  "obsTitle": "Observación breve",
+  "obsLabel": "¿Qué se hizo al atender la alerta?",
+  "obsSave": "Guardar observación",
+  "obsNone": "No se registró una observación.",
+  "obsRequired": "Escribe la observación antes de guardar.",
+  "obsTooLong": "La observación no puede superar los {max} caracteres.",
+  "obsLoadError": "No se pudo cargar la observación.",
+  "obsErrors": {
+    "INVALID": "La observación no es válida. Se conservó tu texto.",
+    "NOT_FOUND": "Esta alerta ya no existe.",
+    "CONFLICT": "La alerta debe estar atendida y solo admite una observación. Se conservó tu texto.",
+    "UNAVAILABLE": "No se pudo guardar la observación. Se conservó tu texto; inténtalo de nuevo."
+  }
 }

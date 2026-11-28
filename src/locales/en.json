@@ -337,5 +337,18 @@
   "gAlertsCreated": "{n} alert(s) were raised from the first measurements.",
   "gGoFamily": "Go to family workspace",
   "gGoSignIn": "Go to sign in",
-  "gHaveAccount": "Already have an account? Sign in"
+  "gHaveAccount": "Already have an account? Sign in",
+  "obsTitle": "Brief observation",
+  "obsLabel": "What was done when attending the alert?",
+  "obsSave": "Save observation",
+  "obsNone": "No observation was recorded.",
+  "obsRequired": "Write the observation before saving.",
+  "obsTooLong": "The observation cannot exceed {max} characters.",
+  "obsLoadError": "The observation could not be loaded.",
+  "obsErrors": {
+    "INVALID": "The observation is not valid. Your text was kept.",
+    "NOT_FOUND": "This alert no longer exists.",
+    "CONFLICT": "The alert must be attended and can only have one observation. Your text was kept.",
+    "UNAVAILABLE": "The observation could not be saved. Your text was kept; try again."
+  }
 }
