@@ -115,6 +115,9 @@ async function submit() {
       <RouterLink :to="{ name: 'sign-in' }" class="text-link">{{ t("prGoProfessional") }}</RouterLink>
     </section>
     <form v-else class="panel provider-form" novalidate @submit.prevent="submit">
+      <RouterLink :to="{ name: 'sign-in' }" class="text-link back-link">
+        <i class="pi pi-arrow-left" aria-hidden="true" /> {{ t("prBackToSignIn") }}
+      </RouterLink>
       <h1>{{ t("prTitle") }}</h1>
       <p class="muted">{{ t("prCopy") }}</p>
 
@@ -154,6 +157,9 @@ async function submit() {
 
       <p v-if="serverError" class="field-error" role="alert">{{ serverError }}</p>
       <Button :label="t('prSubmit')" type="submit" :loading="saving" />
+      <p class="register-footer">
+        <RouterLink :to="{ name: 'sign-in' }" class="text-link">{{ t("gHaveAccount") }}</RouterLink>
+      </p>
     </form>
   </main>
 </template>

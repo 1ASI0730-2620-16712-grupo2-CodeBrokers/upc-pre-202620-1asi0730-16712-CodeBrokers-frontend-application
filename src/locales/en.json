@@ -41,6 +41,7 @@
   "prDoneTitle": "Account created",
   "prDoneCopy": "Your doctor account was created.",
   "prGoProfessional": "Go to sign in",
+  "prBackToSignIn": "Back to sign in",
   "nfTitle": "Notifications",
   "nfCopy": "Alert notifications sent to you and their delivery status.",
   "nfStatus": "Delivery status",
