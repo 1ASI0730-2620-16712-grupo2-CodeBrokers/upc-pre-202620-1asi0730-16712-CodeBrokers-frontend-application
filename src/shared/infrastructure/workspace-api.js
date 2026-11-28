@@ -24,8 +24,7 @@ export class WorkspaceApiError extends Error {
  * @returns {Object} Scoped workspace resources.
  */
 function applyScope(data, role, scenario) {
-    // TODO: filter the patients by the signed-in user once the session is available (VTL-79).
-    // Until then every role sees the older adults returned by the backend.
+    // The backend already returns only the older adults of the signed-in user (VTL-79).
     const scope = data.patients;
 
     if (scenario === "empty") {
