@@ -1,6 +1,6 @@
 import { http as api } from "../../shared/infrastructure/http-client.js";
 import { assembleApiAlerts, assembleStatusHistory } from "./alert.assembler.js";
-import { DEMO_PROFESSIONAL_ID } from "./demo-actors.js";
+import { readStoredSession } from "../../shared/infrastructure/session-storage.js";
 
 /**
  * Error raised when an alert status change cannot be completed.
@@ -27,12 +27,14 @@ export async function readAlerts(patientId, records = []) {
         params: { olderAdultId: patientId, pageSize: 100 },
     });
     const alerts = assembleApiAlerts(patientId, page.data.items, records);
-    const histories = await Promise.all(
-        alerts.map((a) =>
-            api
-                .get(`/alerts/${a.id}/status/history`)
-                .then((r) => assembleStatusHistory(a.id, r.data)),
-        ),
+    if (!alerts.length) return { alerts, interventions: [] };
+    // One request for every alert (VTL-109): ?alertIds=a&alertIds=b
+    const response = await api.get("/alerts/status-history", {
+        params: { alertIds: alerts.map((a) => a.id) },
+        paramsSerializer: { indexes: null },
+    });
+    const histories = response.data.map((h) =>
+        assembleStatusHistory(h.alertId, h.history),
     );
     return { alerts, interventions: histories.flat() };
 }
@@ -48,7 +50,7 @@ export async function changeAlertStatus(alert, status) {
     try {
         await api.patch(`/alerts/${alert.id}/status`, {
             status,
-            changedBy: DEMO_PROFESSIONAL_ID,
+            changedBy: readStoredSession()?.user?.id,
             version: alert.version,
         });
     } catch (error) {
