@@ -27,12 +27,14 @@ export async function readAlerts(patientId, records = []) {
         params: { olderAdultId: patientId, pageSize: 100 },
     });
     const alerts = assembleApiAlerts(patientId, page.data.items, records);
-    const histories = await Promise.all(
-        alerts.map((a) =>
-            api
-                .get(`/alerts/${a.id}/status/history`)
-                .then((r) => assembleStatusHistory(a.id, r.data)),
-        ),
+    if (!alerts.length) return { alerts, interventions: [] };
+    // One request for every alert (VTL-109): ?alertIds=a&alertIds=b
+    const response = await api.get("/alerts/status-history", {
+        params: { alertIds: alerts.map((a) => a.id) },
+        paramsSerializer: { indexes: null },
+    });
+    const histories = response.data.map((h) =>
+        assembleStatusHistory(h.alertId, h.history),
     );
     return { alerts, interventions: histories.flat() };
 }
