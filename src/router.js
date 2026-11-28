@@ -6,6 +6,8 @@ import {
     monitoringFormRoutes,
 } from "./elder-care/presentation/registration-routes.js";
 import { routes as iamRoutes } from "./iam/presentation/routes.js";
+import { statusRoutes } from "./elder-care/presentation/status-routes.js";
+import { notificationRoutes } from "./notification/presentation/routes.js";
 
 /**
  * Application router with lazy-loaded feature views.
@@ -31,6 +33,8 @@ export const router = createRouter({
             component: Shell,
             children: [
                 ...careRoutes,
+                ...statusRoutes,
+                ...notificationRoutes,
                 ...monitoringFormRoutes,
                 ...["professional", "family", "older-adult"].map((role) => ({
                     path: "/" + role + "/preferences",
