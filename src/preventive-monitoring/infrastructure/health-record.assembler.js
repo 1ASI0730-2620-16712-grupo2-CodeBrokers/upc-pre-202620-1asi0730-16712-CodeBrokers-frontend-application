@@ -2,6 +2,8 @@ const TYPES = {
     HEART_RATE: { type: "heartRate", unit: "bpm" },
     BLOOD_PRESSURE: { type: "bloodPressure", unit: "mmHg" },
     GLUCOSE: { type: "glucose", unit: "mg/dL" },
+    OXYGEN_SATURATION: { type: "oxygen", unit: "%" },
+    BLOOD_PRESSURE_DIASTOLIC: { type: "bloodPressureDiastolic", unit: "mmHg" },
     BODY_TEMPERATURE: { type: "bodyTemperature", unit: "°C" },
     WEIGHT: { type: "weight", unit: "kg" },
     FALL_DETECTED: { type: "fallDetected", unit: "" },
