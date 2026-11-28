@@ -2,6 +2,8 @@ import { createRouter, createWebHashHistory } from "vue-router";
 import Shell from "./shared/presentation/components/shell.vue";
 import { routes as careRoutes } from "./elder-care/presentation/routes.js";
 import { routes as iamRoutes } from "./iam/presentation/routes.js";
+import { statusRoutes } from "./elder-care/presentation/status-routes.js";
+import { notificationRoutes } from "./notification/presentation/routes.js";
 
 /**
  * Application router with lazy-loaded feature views.
@@ -26,6 +28,8 @@ export const router = createRouter({
             component: Shell,
             children: [
                 ...careRoutes,
+                ...statusRoutes,
+                ...notificationRoutes,
                 ...["professional", "family", "older-adult"].map((role) => ({
                     path: "/" + role + "/preferences",
                     component: () =>

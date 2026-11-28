@@ -44,6 +44,18 @@ watch(
       ><i class="pi pi-users" aria-hidden="true" />{{
           t("assignedPatients")
         }}</RouterLink
+      ><RouterLink
+          v-if="route.meta.role === 'professional'"
+          to="/professional/status"
+      ><i class="pi pi-chart-bar" aria-hidden="true" />{{
+          t("navStatus")
+        }}</RouterLink
+      ><RouterLink
+          v-if="route.meta.role === 'professional' || route.meta.role === 'family'"
+          :to="'/' + route.meta.role + '/notifications'"
+      ><i class="pi pi-bell" aria-hidden="true" />{{
+          t("navNotifications")
+        }}</RouterLink
       ><RouterLink :to="'/' + route.meta.role + '/preferences'"
       ><i class="pi pi-sliders-h" aria-hidden="true" />{{
           t("preferences")

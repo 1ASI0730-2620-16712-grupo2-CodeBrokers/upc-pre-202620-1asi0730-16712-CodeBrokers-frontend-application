@@ -125,6 +125,9 @@ async function submit() {
             >{{ t("createAccount") }}
             <i class="pi pi-arrow-up-right" aria-hidden="true"
           /></RouterLink>
+          <div>
+            <RouterLink to="/register/care-provider" class="text-link">{{ t("registerProviderLink") }}</RouterLink>
+          </div>
         </div>
       </form>
     </section>
