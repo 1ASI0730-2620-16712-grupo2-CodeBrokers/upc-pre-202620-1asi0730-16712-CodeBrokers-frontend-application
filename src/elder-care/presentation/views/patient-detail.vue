@@ -7,6 +7,7 @@ import { useWorkspace } from "../../../shared/application/workspace.store.js";
 import StatusTag from "../../../shared/presentation/components/status-tag.vue";
 import StatePanel from "../../../shared/presentation/components/state-panel.vue";
 import Timeline from "../../../care-coordination/presentation/components/timeline.vue";
+import AlertObservation from "../../../alerting/presentation/components/alert-observation.vue";
 import { useFormat } from "../../../shared/presentation/format.js";
 const route = useRoute(),
   { t } = useI18n(),
@@ -64,7 +65,7 @@ watch(
           <p class="eyebrow">{{ t("patientDetail") }}</p>
           <h1>{{ patient.fullName }}</h1>
           <p class="muted">
-            {{ patient.id }} · {{ patient.age }} {{ t("years") }} ·
+            {{ patient.age }} {{ t("years") }} ·
             {{ patient.location }}
           </p>
         </div>
@@ -131,6 +132,7 @@ watch(
             >
               {{ t("statusErrors." + store.actionError.code) }}
             </p>
+            <AlertObservation :alert="a" />
             <Timeline
               :items="store.interventions"
               :alert-id="a.id"

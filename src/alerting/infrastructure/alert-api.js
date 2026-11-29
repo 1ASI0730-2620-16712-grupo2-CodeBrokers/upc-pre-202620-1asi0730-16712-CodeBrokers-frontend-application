@@ -1,14 +1,6 @@
-import axios from "axios";
-import { OLDER_ADULT_IDS } from "../../preventive-monitoring/infrastructure/older-adult-ids.js";
+import { http as api } from "../../shared/infrastructure/http-client.js";
 import { assembleApiAlerts, assembleStatusHistory } from "./alert.assembler.js";
-import { DEMO_PROFESSIONAL_ID } from "./demo-actors.js";
-
-const api = axios.create({
-    baseURL:
-        import.meta.env.VITE_BACKEND_API_BASE_URL ||
-        "http://localhost:5270/api/v1",
-    timeout: 5000,
-});
+import { readStoredSession } from "../../shared/infrastructure/session-storage.js";
 
 /**
  * Error raised when an alert status change cannot be completed.
@@ -25,23 +17,24 @@ export class AlertStatusError extends Error {
 /**
  * Reads the alerts of one patient with their status history.
  *
- * @param {string} patientId - Front-end patient identifier.
+ * @param {string} patientId - Older adult identifier (GUID) returned by the backend.
  * @param {Object[]} records - Health records already loaded for the patient.
  * @returns {Promise<{alerts: Object[], interventions: Object[]}>}
  */
 export async function readAlerts(patientId, records = []) {
-    const guid = OLDER_ADULT_IDS[patientId];
-    if (!guid) return { alerts: [], interventions: [] };
+    if (!patientId) return { alerts: [], interventions: [] };
     const page = await api.get("/alerts", {
-        params: { olderAdultId: guid, pageSize: 100 },
+        params: { olderAdultId: patientId, pageSize: 100 },
     });
     const alerts = assembleApiAlerts(patientId, page.data.items, records);
-    const histories = await Promise.all(
-        alerts.map((a) =>
-            api
-                .get(`/alerts/${a.id}/status/history`)
-                .then((r) => assembleStatusHistory(a.id, r.data)),
-        ),
+    if (!alerts.length) return { alerts, interventions: [] };
+    // One request for every alert (VTL-109): ?alertIds=a&alertIds=b
+    const response = await api.get("/alerts/status-history", {
+        params: { alertIds: alerts.map((a) => a.id) },
+        paramsSerializer: { indexes: null },
+    });
+    const histories = response.data.map((h) =>
+        assembleStatusHistory(h.alertId, h.history),
     );
     return { alerts, interventions: histories.flat() };
 }
@@ -57,7 +50,7 @@ export async function changeAlertStatus(alert, status) {
     try {
         await api.patch(`/alerts/${alert.id}/status`, {
             status,
-            changedBy: DEMO_PROFESSIONAL_ID,
+            changedBy: readStoredSession()?.user?.id,
             version: alert.version,
         });
     } catch (error) {
