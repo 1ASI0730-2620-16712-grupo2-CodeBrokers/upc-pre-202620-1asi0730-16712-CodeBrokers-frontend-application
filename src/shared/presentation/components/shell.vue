@@ -4,15 +4,54 @@ import LanguagePicker from "./language-picker.vue";
 import SessionMenu from "../../../iam/presentation/components/session-menu.vue";
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
-import { ref, watch } from "vue";
+import { ref, computed, watch, onMounted, onUnmounted } from "vue";
 import Button from "primevue/button";
+import { useSession } from "../../../iam/application/session.store.js";
+import { readNotifications } from "../../../notification/infrastructure/notification-api.js";
 const { t } = useI18n(),
     route = useRoute(),
-    menu = ref(false);
+    session = useSession(),
+    menu = ref(false),
+    unread = ref(0);
+const hasNotifications = computed(() => route.meta.role === "professional" || route.meta.role === "family");
+const badge = computed(() => (unread.value > 9 ? "9+" : String(unread.value)));
+let timer;
+
+/** Key where the newest notification already seen by the user is remembered (per browser). */
+const seenKey = () => "vitalink.notifications.seen." + session.user?.id;
+
+/**
+ * Counts the notifications that arrived after the user last opened the notifications screen.
+ * While that screen is open, everything is considered seen.
+ */
+async function refreshUnread() {
+  const id = session.user?.id;
+  if (!id || !hasNotifications.value) return (unread.value = 0);
+  try {
+    const items = await readNotifications(id);
+    const newest = items[0]?.createdAt;
+    if (route.path.endsWith("/notifications")) {
+      if (newest) localStorage.setItem(seenKey(), newest);
+      return (unread.value = 0);
+    }
+    const seen = localStorage.getItem(seenKey());
+    unread.value = items.filter((n) => !seen || n.createdAt > seen).length;
+  } catch {
+    // The counter is a convenience: a failed request keeps the last value.
+  }
+}
 watch(
     () => route.path,
-    () => (menu.value = false),
+    () => {
+      menu.value = false;
+      refreshUnread();
+    },
 );
+onMounted(() => {
+  refreshUnread();
+  timer = setInterval(refreshUnread, 30000);
+});
+onUnmounted(() => clearInterval(timer));
 </script>
 <template>
   <header class="topbar">
@@ -55,7 +94,7 @@ watch(
           :to="'/' + route.meta.role + '/notifications'"
       ><i class="pi pi-bell" aria-hidden="true" />{{
           t("navNotifications")
-        }}</RouterLink
+        }}<span v-if="unread > 0" class="nav-badge" :aria-label="t('navNotifications') + ': ' + unread">{{ badge }}</span></RouterLink
       ><RouterLink :to="'/' + route.meta.role + '/preferences'"
       ><i class="pi pi-sliders-h" aria-hidden="true" />{{
           t("preferences")
