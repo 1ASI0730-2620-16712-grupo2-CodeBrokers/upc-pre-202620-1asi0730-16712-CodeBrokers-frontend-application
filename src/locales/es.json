@@ -52,7 +52,8 @@
     "PENDING": "Pendiente"
   },
   "nfChannels": {
-    "EMAIL": "Correo"
+    "EMAIL": "Correo",
+    "INAPP": "En la app"
   },
   "nfAlertNotification": "Notificación de alerta",
   "nfCreated": "Creada",
