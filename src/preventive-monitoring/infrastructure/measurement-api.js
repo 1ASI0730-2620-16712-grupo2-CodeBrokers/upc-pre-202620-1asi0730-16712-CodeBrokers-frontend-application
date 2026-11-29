@@ -53,3 +53,13 @@ export async function createMonitoringRule(rule) {
     const response = await api.post("/monitoring-rules", rule);
     return response.data;
 }
+
+/**
+ * Removes (deactivates) a monitoring rule. The rule stays in the history as inactive.
+ *
+ * @param {string} ruleId - Rule identifier (GUID).
+ * @returns {Promise<void>}
+ */
+export async function deleteMonitoringRule(ruleId) {
+    await api.delete(`/monitoring-rules/${ruleId}`);
+}
